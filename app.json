@@ -2,7 +2,6 @@
   "expo": {
     "name": "Campanha de Louvor",
     "slug": "campanha",
-    "version": "3.3.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "campanhadelouvor",
