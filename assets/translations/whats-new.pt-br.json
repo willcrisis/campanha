@@ -6,5 +6,11 @@
       "Correção na funcionalidade de compartilhamento",
       "Agora a campanha está disponível também em inglês. Mude o idioma nas configurações."
     ]
+  },
+  "3.3.0": {
+    "title": "O que há de novo na versão 3.3.0",
+    "items": [
+      "Melhorias de estabilidade"
+    ]
   }
 }

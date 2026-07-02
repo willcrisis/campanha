@@ -7,7 +7,6 @@
     "icon": "./assets/images/icon.png",
     "scheme": "campanhadelouvor",
     "userInterfaceStyle": "dark",
-    "newArchEnabled": true,
     "owner": "willcrisis",
     "ios": {
       "supportsTablet": true,
@@ -39,7 +38,9 @@
           "backgroundColor": "#000000"
         }
       ],
-      "expo-localization"
+      "expo-localization",
+      "expo-font",
+      "expo-web-browser"
     ],
     "experiments": {
       "typedRoutes": true
