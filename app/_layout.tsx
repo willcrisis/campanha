@@ -9,6 +9,7 @@ import NotificationProvider from '@/contexts/NotificationContext';
 import { pt, registerTranslation } from 'react-native-paper-dates';
 import AccessibilityProvider from '@/contexts/AccessibilityContext';
 import I18nProvider from '@/contexts/I18nContext';
+import AnnualPlanProvider from '@/contexts/AnnualPlanContext';
 import WhatsNewProvider from '@/contexts/WhatsNewContext';
 import WhatsNewDialog from '@/components/WhatsNewDialog';
 registerTranslation('pt', pt);
@@ -43,16 +44,18 @@ export default function RootLayout() {
   return (
     <PaperProvider theme={theme}>
       <I18nProvider>
-        <DataContextProvider>
-          <NotificationProvider>
-            <AccessibilityProvider>
-              <WhatsNewProvider>
-                <WhatsNewDialog />
-                <Stack screenOptions={{ headerShown: false }} />
-              </WhatsNewProvider>
-            </AccessibilityProvider>
-          </NotificationProvider>
-        </DataContextProvider>
+        <AnnualPlanProvider>
+          <DataContextProvider>
+            <NotificationProvider>
+              <AccessibilityProvider>
+                <WhatsNewProvider>
+                  <WhatsNewDialog />
+                  <Stack screenOptions={{ headerShown: false }} />
+                </WhatsNewProvider>
+              </AccessibilityProvider>
+            </NotificationProvider>
+          </DataContextProvider>
+        </AnnualPlanProvider>
       </I18nProvider>
     </PaperProvider>
   );
