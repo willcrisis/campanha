@@ -273,7 +273,7 @@ const [state, setState, clearState] = usePersistedState('key', defaultValue);
 
 5. **Date calculations:** The app calculates "today" when it comes to foreground. Be aware of this when debugging date-related issues.
 
-6. **Dialogs and menus:** react-native-paper's `Portal` (used by `Dialog` and `Menu`) does not pass on the app's contexts. Read `fontSize` and other values outside and pass them in, as `StartPlanDialog` does.
+6. **Dialogs and menus:** react-native-paper's `Portal` (used by `Dialog` and `Menu`) does not pass on the app's contexts. Read `fontSize` and other values outside and pass them in, as `StartPlanDialog` does. Keep react-native-paper at 5.15.5 or later: older versions misplace dialogs and menus on phones with React Native 0.86, and the web version does not show it.
 
 7. **Saving state:** `usePersistedState` cannot be given an updater function, because it saves `JSON.stringify(fn)`.
 

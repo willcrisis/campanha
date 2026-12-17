@@ -10,7 +10,7 @@ import { useI18n } from '@/contexts/I18nContext';
 import { getHistory, getMissed, getNext, Reading, toDayKey } from '@/lib/annualPlan';
 import { useRef, useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
-import { Icon, IconButton, Menu } from 'react-native-paper';
+import { Icon, IconButton } from 'react-native-paper';
 
 const MUTED = '#B5B0B8';
 const ACCENT = '#dac132';
@@ -24,7 +24,7 @@ const Sheet = () => {
   const { startPlan, changeStart, dialog } = useStartPlan();
   const scroll = useRef<ScrollView>(null);
   const scrolledJump = useRef(-1);
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [listOpen, setListOpen] = useState(false);
   const [selected, setSelected] = useState<Pick<Reading, 'year' | 'round'>>();
 
   const history = getHistory(readings, today);
@@ -52,7 +52,7 @@ const Sheet = () => {
 
   const select = (item: Reading) => {
     setSelected(item);
-    setMenuOpen(false);
+    setListOpen(false);
     if (item !== history[0]) goToMonth(0);
     else goTo(item.round > 1 ? (getNext(annualPlan, item) ?? '01-01') : todayKey);
   };
@@ -94,34 +94,17 @@ const Sheet = () => {
     <View style={{ flex: 1 }}>
       <View style={{ minHeight: 56, justifyContent: 'center' }}>
         {history.length > 1 ? (
-          <Menu
-            visible={menuOpen}
-            onDismiss={() => setMenuOpen(false)}
-            anchorPosition="bottom"
-            anchor={
-              <Pressable
-                accessibilityRole="button"
-                onPress={() => setMenuOpen(true)}
-                style={{ minHeight: 48, paddingLeft: 16, flexDirection: 'row', alignItems: 'center', marginRight: 120 }}
-              >
-                <InputLabel size="lg" bold style={{ flexShrink: 1 }}>
-                  {nameOf(reading)}
-                </InputLabel>
-                <Icon source="menu-down" size={28} />
-              </Pressable>
-            }
+          <Pressable
+            accessibilityRole="button"
+            accessibilityState={{ expanded: listOpen }}
+            onPress={() => setListOpen(!listOpen)}
+            style={{ minHeight: 48, paddingLeft: 16, flexDirection: 'row', alignItems: 'center', marginRight: 120 }}
           >
-            {history.map((item) => (
-              <Menu.Item
-                key={`${item.year}-${item.round}`}
-                title={nameOf(item)}
-                titleStyle={{ fontSize, lineHeight: fontSize * 1.3 }}
-                accessibilityState={{ selected: item === reading }}
-                trailingIcon={item === reading ? 'check' : undefined}
-                onPress={() => select(item)}
-              />
-            ))}
-          </Menu>
+            <InputLabel size="lg" bold style={{ flexShrink: 1 }}>
+              {nameOf(reading)}
+            </InputLabel>
+            <Icon source={listOpen ? 'menu-up' : 'menu-down'} size={28} />
+          </Pressable>
         ) : (
           <InputLabel size="lg" bold style={{ paddingLeft: 16 }}>
             {nameOf(reading)}
@@ -129,6 +112,28 @@ const Sheet = () => {
         )}
         <FontControls />
       </View>
+
+      {listOpen && (
+        <ScrollView style={{ flexGrow: 0, flexShrink: 0, maxHeight: 240, marginHorizontal: 16 }}>
+          {history
+            .filter((item) => item !== reading)
+            .map((item) => (
+              <Pressable
+                key={`${item.year}-${item.round}`}
+                accessibilityRole="button"
+                onPress={() => select(item)}
+                style={{
+                  minHeight: 48,
+                  justifyContent: 'center',
+                  borderBottomWidth: 1,
+                  borderBottomColor: '#2B2930',
+                }}
+              >
+                <InputLabel>{nameOf(item)}</InputLabel>
+              </Pressable>
+            ))}
+        </ScrollView>
+      )}
 
       <View
         style={{

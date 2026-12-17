@@ -71,7 +71,7 @@ It appears only on "Hoje", not on the day pages opened from search, because thos
 
 **Sheet** ("Ano Bíblico"):
 
-- The year sits below the title, beside the text-size buttons. It opens a menu when there is more than one reading.
+- The year sits below the title, beside the text-size buttons. When there is more than one reading, tapping it opens a list in the page.
 - Opens on the current month at today's row. Arrows change the month.
 - Top: missed count, total read, and a button that jumps to the oldest missed day ("Ir para 3 de nov").
 - Each row is one large button: check box, day, weekday and both readings. Missed days and today are labelled in words, not only by colour.
@@ -98,7 +98,7 @@ It appears only on "Hoje", not on the day pages opened from search, because thos
 
 - Ship as an over-the-air update to the production channel, keeping version 3.3.0. Changing the version would stop the update from reaching current installs.
 - Add the news to the existing 3.3.0 "what's new" entry in both languages.
-- Add no packages with native code.
+- Add no packages with native code. react-native-paper was upgraded from 5.14.5 to 5.15.5, which has none.
 
 ## Findings: the printed plan
 
@@ -138,6 +138,7 @@ On 12-19 the reading "Jl 1 a 3" is printed over the checkbox. It reads as Joel 1
 - `hooks/usePersistedState.ts` must not be given an updater function: it saves `JSON.stringify(fn)`, which is `undefined`, so the value is not stored properly. Pass the new value directly or fix the hook before storing check marks with it.
 - Returning to the foreground does not rebuild the screens. `DataContextProvider` sets `loaded` to false and back to true, but React applies both together (checked with the installed React 19.2). People can switch to a Bible app and come back to the same place.
 - react-native-paper's `Portal` passes on only its own theme and settings. Text inside `WhatsNewDialog` therefore ignores the user's text size. This is an existing bug.
+- react-native-paper 5.14.5 places dialogs and menus wrongly on phones with React Native 0.86, which removed `StyleSheet.absoluteFillObject`. Released version 3.3.0 has this problem in the "what's new" window. 5.15.5 fixes it. The web version never showed it, so check dialogs on a phone.
 - "Today" is recalculated only on launch and when the app returns to the foreground.
 - The app has no account or backend, so check marks would live on one device only.
 - The daily notification text is hard-coded in Portuguese and mentions only the campaign.

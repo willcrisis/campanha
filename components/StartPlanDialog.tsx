@@ -3,7 +3,7 @@ import { useAnnualPlan } from '@/contexts/AnnualPlanContext';
 import { useI18n } from '@/contexts/I18nContext';
 import { toDayKey } from '@/lib/annualPlan';
 import { useState } from 'react';
-import { ScrollView } from 'react-native';
+import { ScrollView, useWindowDimensions } from 'react-native';
 import { Dialog, Portal } from 'react-native-paper';
 import InputLabel from './inputs/InputLabel';
 import PillButton from './inputs/PillButton';
@@ -18,6 +18,7 @@ const StartPlanDialog = ({ visible, onDismiss }: Props) => {
   const { fontSize } = useAccessibility();
   const { translate } = useI18n();
   const { current, start, stop } = useAnnualPlan();
+  const { height } = useWindowDimensions();
 
   const choose = (action: () => void) => () => {
     action();
@@ -26,8 +27,10 @@ const StartPlanDialog = ({ visible, onDismiss }: Props) => {
 
   return (
     <Portal>
-      <Dialog visible={visible} onDismiss={onDismiss} style={{ maxHeight: '85%' }}>
-        <Dialog.ScrollArea style={{ borderTopWidth: 0, borderBottomWidth: 0, paddingHorizontal: 20 }}>
+      <Dialog visible={visible} onDismiss={onDismiss}>
+        <Dialog.ScrollArea
+          style={{ borderTopWidth: 0, borderBottomWidth: 0, paddingHorizontal: 20, maxHeight: height * 0.7 }}
+        >
           <ScrollView contentContainerStyle={{ gap: 12, paddingBottom: 4 }}>
             <InputLabel bold style={{ fontSize: fontSize * 1.4, textAlign: 'center', marginBottom: 4 }}>
               {translate('annualPlan.dialog.title')}
