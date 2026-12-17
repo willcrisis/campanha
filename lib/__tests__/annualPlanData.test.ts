@@ -2,8 +2,7 @@ import pt from '@/assets/data/ano-biblico.pt-br.json';
 import en from '@/assets/data/ano-biblico.en-us.json';
 
 const DAYS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
-const numbers = (plan: string[][][]) =>
-  plan.map((month) => month.map((day) => day.map((text) => text.match(/\d+/g))));
+const numbers = (plan: string[][][]) => plan.map((month) => month.map((day) => day.map((text) => text.match(/\d+/g))));
 
 describe.each([
   ['pt-br', pt],
