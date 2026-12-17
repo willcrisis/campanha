@@ -78,3 +78,14 @@ it('moves to the new day when the app comes back', async () => {
   await act(async () => foreground('active'));
   expect(plan.today.getDate()).toBe(2);
 });
+
+it('moves to the new year when starting again after midnight on 31 December', async () => {
+  jest.setSystemTime(new Date(2027, 11, 31, 23, 59));
+  getItem.mockResolvedValue(JSON.stringify([{ year: 2027, round: 1, startedOn: '2027-01-01', read: [] }]));
+  await open();
+  expect(plan.current?.year).toBe(2027);
+  jest.setSystemTime(new Date(2028, 0, 1, 0, 1));
+  await act(async () => plan.startAgain());
+  expect(plan.today.getFullYear()).toBe(2028);
+  expect(plan.current).toBeUndefined();
+});

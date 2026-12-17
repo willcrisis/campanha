@@ -20,17 +20,24 @@ export const toDayKey = (date: Date) => format(date, 'MM-dd');
 
 const toDateKey = (date: Date) => format(date, 'yyyy-MM-dd');
 
-const isReading = (value: any): value is Reading =>
-  Number.isInteger(value?.year) &&
-  Number.isInteger(value?.round) &&
-  (value.startedOn === null || typeof value.startedOn === 'string') &&
-  Array.isArray(value.read) &&
-  value.read.every((day: unknown) => typeof day === 'string');
+/** Keeps whatever is usable, so one damaged value does not cost the other marks. */
+const toReading = (value: any): Reading[] => {
+  if (!Number.isInteger(value?.year) || !Number.isInteger(value?.round) || !Array.isArray(value.read)) return [];
+  const { year, round, startedOn, read } = value;
+  return [
+    {
+      year,
+      round,
+      startedOn: typeof startedOn === 'string' ? startedOn : null,
+      read: read.filter((day: unknown) => typeof day === 'string'),
+    },
+  ];
+};
 
 export const parseReadings = (raw: string | null): Reading[] => {
   try {
     const value = JSON.parse(raw ?? '[]');
-    return Array.isArray(value) ? value.filter(isReading) : [];
+    return Array.isArray(value) ? value.flatMap(toReading) : [];
   } catch {
     return [];
   }
@@ -87,7 +94,9 @@ export const stopPlan = (readings: Reading[], year: number) =>
 /** Readings to list in the menu, newest first. Always includes the current year. */
 export const getHistory = (readings: Reading[], today: Date): Reading[] => {
   const year = today.getFullYear();
-  const shown = readings.filter((reading) => reading.year === year || reading.startedOn || reading.read.length);
+  const shown = readings.filter(
+    (reading) => reading.year === year || (reading.year < year && (reading.startedOn || reading.read.length)),
+  );
   const current = shown.some((reading) => reading.year === year) ? [] : [{ year, round: 1, startedOn: null, read: [] }];
   return [...shown, ...current].sort((a, b) => b.year - a.year || b.round - a.round);
 };

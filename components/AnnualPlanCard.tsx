@@ -1,6 +1,6 @@
 import { useAnnualPlan } from '@/contexts/AnnualPlanContext';
 import { TranslateFunction, useI18n } from '@/contexts/I18nContext';
-import { getMissed, getNext, getTexts, toDayKey } from '@/lib/annualPlan';
+import { getDays, getMissed, getNext, getTexts, toDayKey } from '@/lib/annualPlan';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, View } from 'react-native';
@@ -30,7 +30,10 @@ const AnnualPlanCard = () => {
   const texts = getTexts(annualPlan, day);
   const done = !!current?.read.includes(day);
   const missed = getMissed(annualPlan, current, today).length;
-  const canUndo = ownPace && !!lastMarked && current.read.includes(lastMarked);
+  // Only right after marking here, not after moving on in the sheet.
+  const days = getDays(annualPlan);
+  const previous = days[(next ? days.indexOf(next) : days.length) - 1];
+  const canUndo = ownPace && !!lastMarked && lastMarked === previous && current.read.includes(lastMarked);
 
   const mark = () => {
     if (!current) return;

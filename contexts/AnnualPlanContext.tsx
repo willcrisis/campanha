@@ -63,7 +63,11 @@ const AnnualPlanProvider = ({ children }: PropsWithChildren<unknown>) => {
     update((items) => startFirst(items, format(now, from === 'today' ? 'yyyy-MM-dd' : "yyyy-'01-01'")));
   };
 
-  const startAgain = () => update((items) => startNext(annualPlan, items, new Date()));
+  const startAgain = () => {
+    const now = new Date();
+    setToday(now);
+    update((items) => startNext(annualPlan, items, now));
+  };
 
   const stop = () => update((items) => stopPlan(items, today.getFullYear()));
 

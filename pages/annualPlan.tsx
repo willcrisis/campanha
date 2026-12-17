@@ -23,6 +23,7 @@ const Sheet = () => {
   const { today, readings, toggle, startAgain } = useAnnualPlan();
   const { startPlan, changeStart, dialog } = useStartPlan();
   const scroll = useRef<ScrollView>(null);
+  const scrolledJump = useRef(-1);
   const [menuOpen, setMenuOpen] = useState(false);
   const [selected, setSelected] = useState<Pick<Reading, 'year' | 'round'>>();
 
@@ -114,7 +115,8 @@ const Sheet = () => {
               <Menu.Item
                 key={`${item.year}-${item.round}`}
                 title={nameOf(item)}
-                titleStyle={{ fontSize }}
+                titleStyle={{ fontSize, lineHeight: fontSize * 1.3 }}
+                accessibilityState={{ selected: item === reading }}
                 trailingIcon={item === reading ? 'check' : undefined}
                 onPress={() => select(item)}
               />
@@ -213,7 +215,9 @@ const Sheet = () => {
               accessibilityLabel={[describe(day, 'readingFor'), ...texts, tag].filter(Boolean).join(', ')}
               onPress={() => (active && !started ? startPlan() : toggle(reading, day))}
               onLayout={({ nativeEvent }) => {
-                if (day === view.target) {
+                // Once per jump: rows change height when checked or resized, which fires this again.
+                if (day === view.target && scrolledJump.current !== view.jump) {
+                  scrolledJump.current = view.jump;
                   scroll.current?.scrollTo({ y: Math.max(0, nativeEvent.layout.y - 130), animated: false });
                 }
               }}

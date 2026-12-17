@@ -76,5 +76,3 @@ export const useStartPlan = () => {
     dialog: <StartPlanDialog visible={asking} onDismiss={() => setAsking(false)} />,
   };
 };
-
-export default StartPlanDialog;

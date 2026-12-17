@@ -133,6 +133,16 @@ describe('marks and saved data', () => {
     expect(parseReadings(JSON.stringify([finished, { year: 2028 }]))).toEqual([finished]);
   });
 
+  it('keeps the good marks of a partly damaged reading', () => {
+    const raw = '[{"year":2027,"round":1,"read":["01-01",null,"01-02"]}]';
+    expect(parseReadings(raw)).toEqual([first(null, ['01-01', '01-02'])]);
+  });
+
+  it('leaves out years ahead, from a phone with the wrong date', () => {
+    const ahead = first('2028-01-01', ['01-01'], 2028);
+    expect(getHistory([ahead], on(2027, 5, 1))).toEqual([first(null)]);
+  });
+
   it('reads back what was saved', () => {
     const readings = [finished, first(null, ['01-01'], 2028)];
     expect(parseReadings(JSON.stringify(readings))).toEqual(readings);
