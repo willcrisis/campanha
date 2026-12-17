@@ -4,6 +4,8 @@ import { createContext, PropsWithChildren, useCallback, useContext, useMemo, use
 import usePersistedState from '@/hooks/usePersistedState';
 import ptBR from '@/assets/data/data.pt-br.json';
 import enUS from '@/assets/data/data.en-us.json';
+import ptBRAnnualPlan from '@/assets/data/ano-biblico.pt-br.json';
+import enUSAnnualPlan from '@/assets/data/ano-biblico.en-us.json';
 import ptBRTranslations from '@/assets/translations/pt-br.json';
 import enUSTranslations from '@/assets/translations/en-us.json';
 import { Menu } from 'react-native-paper';
@@ -11,6 +13,7 @@ import { TouchableOpacity } from 'react-native';
 import InputLabel from '@/components/inputs/InputLabel';
 import InputView from '@/components/inputs/InputView';
 import { Semana } from './DataContext';
+import { AnnualPlan } from '@/lib/annualPlan';
 
 export type TranslateFunction = (key: string, params?: Record<string, string>) => string;
 export type OrdinalFunction = (number: string | number) => string;
@@ -20,6 +23,7 @@ const I18nContext = createContext<{
   locale: string;
   setLocale: (locale: string) => void;
   data: Data;
+  annualPlan: AnnualPlan;
   translations: any;
   translate: TranslateFunction;
   ordinal: OrdinalFunction;
@@ -27,6 +31,7 @@ const I18nContext = createContext<{
   locale: 'pt-br',
   setLocale: (locale: string) => {},
   data: ptBR as unknown as Data,
+  annualPlan: ptBRAnnualPlan as AnnualPlan,
   translations: ptBRTranslations,
   translate: (key: string, params?: Record<string, string>) => key as string,
   ordinal: (number: string | number) => '',
@@ -55,12 +60,14 @@ const ordinalPt = (number: string | number) => `${number}ª`;
 const english = {
   ordinal: ordinalEn,
   data: enUS as unknown as Data,
+  annualPlan: enUSAnnualPlan as AnnualPlan,
   translations: enUSTranslations,
 };
 
 const portuguese = {
   ordinal: ordinalPt,
   data: ptBR as unknown as Data,
+  annualPlan: ptBRAnnualPlan as AnnualPlan,
   translations: ptBRTranslations,
 };
 
@@ -68,7 +75,7 @@ const I18nProvider = ({ children }: PropsWithChildren<unknown>) => {
   const [deviceLocale] = useLocales();
   const [locale, setLocale] = usePersistedState('locale', deviceLocale.languageTag.toLowerCase());
 
-  const { ordinal, data, translations } = useMemo(() => {
+  const { ordinal, data, annualPlan, translations } = useMemo(() => {
     if (locale.startsWith('en')) {
       return english;
     }
@@ -90,7 +97,7 @@ const I18nProvider = ({ children }: PropsWithChildren<unknown>) => {
   );
 
   return (
-    <I18nContext.Provider value={{ locale, setLocale, data, translations, translate, ordinal }}>
+    <I18nContext.Provider value={{ locale, setLocale, data, annualPlan, translations, translate, ordinal }}>
       {children}
     </I18nContext.Provider>
   );
