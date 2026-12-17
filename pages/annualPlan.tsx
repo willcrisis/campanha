@@ -246,9 +246,13 @@ const Sheet = () => {
                   </InputLabel>
                 )}
               </View>
-              {/* The tag drops below the texts when a large font leaves no room beside them. */}
-              <View style={{ flex: 1, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 12 }}>
-                <View style={{ flexGrow: 1, flexShrink: 1 }}>
+              {/* A large font leaves no room for the tag beside the texts, so it goes below them. */}
+              <View
+                style={
+                  fontSize > 20 ? { flex: 1 } : { flex: 1, flexDirection: 'row', alignItems: 'center', columnGap: 12 }
+                }
+              >
+                <View style={fontSize > 20 ? undefined : { flex: 1 }}>
                   {texts.map((text) => (
                     <InputLabel key={text} style={{ color: done ? MUTED : '#E6E1E5' }}>
                       {text}
