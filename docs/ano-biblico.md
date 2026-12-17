@@ -1,6 +1,6 @@
 # Ano Bíblico (annual reading plan): design and findings
 
-**Status:** design agreed with the owner on 2026-12-17. Being built on the `ano-biblico` branch.
+**Status:** design agreed with the owner on 2026-12-17. Built on the `ano-biblico` branch, not yet released.
 **Started:** 2026-12-17
 
 ## Why
@@ -69,9 +69,9 @@ Shown to the owner on 2026-12-17, except the ones marked new, which follow from 
 
 It appears only on "Hoje", not on the day pages opened from search, because those have no calendar date.
 
-**Sheet** ("Ano Bíblico 2027"):
+**Sheet** ("Ano Bíblico"):
 
-- The title opens a menu of years when there is more than one.
+- The year sits below the title, beside the text-size buttons. It opens a menu when there is more than one reading.
 - Opens on the current month at today's row. Arrows change the month.
 - Top: missed count, total read, and a button that jumps to the oldest missed day ("Ir para 3 de nov").
 - Each row is one large button: check box, day, weekday and both readings. Missed days and today are labelled in words, not only by colour.

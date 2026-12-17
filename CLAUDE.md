@@ -6,8 +6,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 **Campanha de Louvor** (Praise Campaign) is a spiritual mobile application for a 7-week cycling Bible study focused on God's attributes. Built with React Native/Expo, it provides daily devotional content that automatically cycles through 7 weekly themes, each exploring different aspects of God's character.
 
-- **Platform:** Cross-platform (iOS, Android, Web) via Expo SDK 54
-- **Tech Stack:** TypeScript, React 19.1.0, React Native 0.81.5, expo-router v6
+- **Platform:** Cross-platform (iOS, Android, Web) via Expo SDK 57
+- **Tech Stack:** TypeScript, React 19.2.3, React Native 0.86.0, expo-router
 - **Architecture:** Offline-first with no backend, static JSON data
 - **Languages:** Portuguese (pt-br) and English (en-us)
 
@@ -26,7 +26,7 @@ npm run web              # Run web version
 ```bash
 npm run lint             # Run ESLint
 npm run lint-fix         # Auto-fix ESLint issues
-npm test                 # Run Jest tests (infrastructure exists, no tests written yet)
+npm test                 # Run Jest tests in watch mode (npx jest for a single run)
 ```
 
 ### Building & Deployment
@@ -46,7 +46,7 @@ export const BASE_DATE = '2025-01-05';
 This is the **anchor date** for all campaign calculations. The app calculates days since this date to determine the current week (0-6) and day (0-6) in the 7-week cycle. Modifying this will shift the entire campaign schedule globally.
 
 ### Package Configuration Issue
-**IMPORTANT:** This project uses React 19.1.0 as a direct dependency. Do not add an `overrides` section to package.json that conflicts with the direct React version, as it will cause npm install failures with error code `EOVERRIDE`.
+**IMPORTANT:** This project uses React 19.2.3 as a direct dependency. Do not add an `overrides` section to package.json that conflicts with the direct React version, as it will cause npm install failures with error code `EOVERRIDE`.
 
 ### App Configuration
 - **Dark mode only:** `userInterfaceStyle: "dark"` in app.json
@@ -63,6 +63,7 @@ This is the **anchor date** for all campaign calculations. The app calculates da
   ├── _layout.tsx      # Root layout with provider hierarchy
   ├── index.tsx        # Home route → renders HomePage
   ├── [weekAndDay].tsx # Dynamic route (e.g., /1-3 for week 1, day 3)
+  ├── ano-biblico.tsx  # Annual Bible reading sheet
   ├── config.tsx       # Settings page
   └── search.tsx       # Search page
 
@@ -73,12 +74,14 @@ This is the **anchor date** for all campaign calculations. The app calculates da
 /contexts/             # React Context providers (primary state management)
   ├── DataContext.tsx         # Campaign data & date calculations
   ├── I18nContext.tsx         # Internationalization & translations
+  ├── AnnualPlanContext.tsx   # Annual Bible reading marks & today's date
   ├── NotificationContext.tsx # Daily notification scheduling
   └── AccessibilityContext.tsx # Font size controls
 
 /hooks/                # Custom React hooks
+/lib/                  # Pure logic with tests (annualPlan.ts)
 /assets/
-  ├── data/           # JSON: data.pt-br.json, data.en-us.json
+  ├── data/           # JSON per language: data.* (campaign), ano-biblico.* (annual plan)
   └── translations/   # UI strings: pt-br.json, en-us.json
 
 /docs/                 # Comprehensive documentation
@@ -89,13 +92,15 @@ This is the **anchor date** for all campaign calculations. The app calculates da
 Providers are nested in this order (outermost to innermost):
 1. **PaperProvider** - Material Design 3 theming
 2. **I18nProvider** - Locale management & translations
-3. **DataContextProvider** - Core campaign data
-4. **NotificationProvider** - Push notification scheduling
-5. **AccessibilityProvider** - Font size controls
-6. **Stack** (expo-router) - Navigation
+3. **AnnualPlanProvider** - Annual Bible reading marks
+4. **DataContextProvider** - Core campaign data
+5. **NotificationProvider** - Push notification scheduling
+6. **AccessibilityProvider** - Font size controls
+7. **WhatsNewProvider** - Update news dialog
+8. **Stack** (expo-router) - Navigation
 
 ### State Management Pattern
-This app uses **React Context API exclusively** - no Redux/MobX. All global state lives in 4 contexts:
+This app uses **React Context API exclusively** - no Redux/MobX. All global state lives in contexts:
 
 #### DataContext
 **Purpose:** Core data management and cyclical date calculations
@@ -127,6 +132,14 @@ calculateCurrentDay() {
 - `ordinal()` - Language-specific ordinal formatting (1st vs 1ª)
 
 **Note:** Campaign data is duplicated per language (not just UI translations) because it includes different Bible translations (ARA for PT, KJV for EN).
+
+#### AnnualPlanContext
+**Purpose:** Annual Bible reading plan ("Ano Bíblico"), optional and separate from the campaign. Full design in `/docs/ano-biblico.md`.
+
+- Follows the calendar, not `BASE_DATE`. Date rules are pure functions in `/lib/annualPlan.ts`.
+- Saves a list of readings (`year`, `round`, `startedOn`, `read`) under the AsyncStorage key `annualPlan`. Changing this shape breaks users' saved marks.
+- Round 1 of a year counts missed days. Later rounds go at the person's own pace.
+- Show no actions until `loaded` is true, or a tap could overwrite saved marks.
 
 #### NotificationContext
 - Manages daily notification scheduling
@@ -245,8 +258,8 @@ const [state, setState, clearState] = usePersistedState('key', defaultValue);
 
 ## Testing
 - Jest is configured with jest-expo preset
-- No tests currently exist
-- Test infrastructure is ready: run `npm test`
+- Tests cover the annual plan (`/lib/__tests__`, `/contexts/__tests__`). The rest of the app has none.
+- Run `npx jest` once, or `npm test` to watch
 
 ## Common Gotchas
 
@@ -260,7 +273,11 @@ const [state, setState, clearState] = usePersistedState('key', defaultValue);
 
 5. **Date calculations:** The app calculates "today" when it comes to foreground. Be aware of this when debugging date-related issues.
 
-6. **Bible data size:** Each data JSON file is ~1969 lines. Performance is fine because it's loaded once and cached.
+6. **Dialogs and menus:** react-native-paper's `Portal` (used by `Dialog` and `Menu`) does not pass on the app's contexts. Read `fontSize` and other values outside and pass them in, as `StartPlanDialog` does.
+
+7. **Saving state:** `usePersistedState` cannot be given an updater function, because it saves `JSON.stringify(fn)`.
+
+8. **Bible data size:** Each data JSON file is ~1969 lines. Performance is fine because it's loaded once and cached.
 
 ## Resources
 
