@@ -1,6 +1,6 @@
 # Ano Bíblico (annual reading plan): design and findings
 
-**Status:** design agreed with the owner on 2026-12-17. Built on the `ano-biblico` branch, not yet released.
+**Status:** design agreed with the owner on 2026-12-17. Built and tested on both platforms, merged into `master` for version 3.4.0. Not yet released.
 **Started:** 2026-12-17
 
 ## Why
