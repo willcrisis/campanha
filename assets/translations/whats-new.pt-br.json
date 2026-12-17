@@ -17,7 +17,8 @@
     "title": "O que há de novo na versão 3.4.0",
     "items": [
       "Novo: Ano Bíblico. Acompanhe a leitura diária, marque o que já leu e recupere os dias em atraso.",
-      "Correção na posição das janelas e menus"
+      "Correção na posição das janelas e menus",
+      "Correção nas notificações: o horário escolhido não é mais esquecido"
     ]
   }
 }

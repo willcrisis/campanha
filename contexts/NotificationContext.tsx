@@ -12,6 +12,8 @@ import {
   cancelAllScheduledNotificationsAsync,
   getAllScheduledNotificationsAsync,
   CalendarNotificationTrigger,
+  DailyNotificationTrigger,
+  NotificationRequest,
 } from 'expo-notifications';
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { Platform } from 'react-native';
@@ -24,6 +26,13 @@ setNotificationHandler({
     shouldSetBadge: true,
   }),
 });
+
+/** The same daily notification comes back as `daily` on Android and as `calendar` on iOS. */
+const toNotificationTime = ({ identifier, trigger }: NotificationRequest): NotificationTime => {
+  const { dateComponents } = trigger as CalendarNotificationTrigger;
+  const { hour, minute } = dateComponents ?? (trigger as DailyNotificationTrigger);
+  return { id: identifier, hour: hour!, minute: minute! };
+};
 
 export async function registerForPushNotificationsAsync(
   setNotificationTime: (notificationTime: NotificationTime) => void,
@@ -50,6 +59,11 @@ export async function registerForPushNotificationsAsync(
       alert('Failed to get push token for push notification!');
       return;
     }
+
+    // Before the push token, which needs internet.
+    const [scheduled] = await getAllScheduledNotificationsAsync();
+    if (scheduled) setNotificationTime(toNotificationTime(scheduled));
+
     // Learn more about projectId:
     // https://docs.expo.dev/push-notifications/push-notifications-setup/#configure-projectid
 
@@ -61,15 +75,6 @@ export async function registerForPushNotificationsAsync(
       ).data;
       console.info(token);
     }
-
-    getAllScheduledNotificationsAsync().then((notifications) => {
-      const notificationTime = (notifications[0].trigger as CalendarNotificationTrigger).dateComponents;
-      setNotificationTime({
-        id: notifications[0].identifier,
-        hour: notificationTime.hour!,
-        minute: notificationTime.minute!,
-      });
-    });
   } else {
     console.warn('Must use physical device for Push Notifications');
   }
@@ -99,40 +104,35 @@ const NotificationProvider = ({ children }: { children: React.ReactNode }) => {
   const [notificationTime, setNotificationTime] = useState<NotificationTime>();
 
   useEffect(() => {
-    registerForPushNotificationsAsync(setNotificationTime);
+    registerForPushNotificationsAsync(setNotificationTime).catch((error) => console.error(error));
   }, []);
 
-  const scheduleNotification = useCallback(
-    async (hour: number, minute: number) => {
-      try {
-        if (notificationTime) {
-          await cancelAllScheduledNotificationsAsync();
-        }
+  const scheduleNotification = useCallback(async (hour: number, minute: number) => {
+    try {
+      await cancelAllScheduledNotificationsAsync();
 
-        const notificationId = await scheduleNotificationAsync({
-          content: {
-            title: 'É hora da Campanha de Louvor',
-            body: 'Comece seu dia na presença do Senhor',
-          },
-          trigger: {
-            type: SchedulableTriggerInputTypes.DAILY,
-            hour,
-            minute,
-          },
-        });
-        console.info('Notification scheduled', notificationId, hour, minute);
-
-        setNotificationTime({
-          id: notificationId,
+      const notificationId = await scheduleNotificationAsync({
+        content: {
+          title: 'É hora da Campanha de Louvor',
+          body: 'Comece seu dia na presença do Senhor',
+        },
+        trigger: {
+          type: SchedulableTriggerInputTypes.DAILY,
           hour,
           minute,
-        });
-      } catch (error) {
-        console.error(error);
-      }
-    },
-    [notificationTime],
-  );
+        },
+      });
+      console.info('Notification scheduled', notificationId, hour, minute);
+
+      setNotificationTime({
+        id: notificationId,
+        hour,
+        minute,
+      });
+    } catch (error) {
+      console.error(error);
+    }
+  }, []);
 
   const cancelNotification = useCallback(async () => {
     if (!notificationTime) return;

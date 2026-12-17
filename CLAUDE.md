@@ -144,7 +144,7 @@ calculateCurrentDay() {
 #### NotificationContext
 - Manages daily notification scheduling
 - Requests permissions
-- Uses expo-notifications with calendar triggers
+- Uses expo-notifications with a daily trigger. It reads back as `daily` on Android and `calendar` on iOS
 
 #### AccessibilityContext
 - Provides `fontSize` state (12-32, default 16)

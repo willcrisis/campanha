@@ -17,7 +17,8 @@
     "title": "What's New in Version 3.4.0",
     "items": [
       "New: Annual Bible Reading. Follow the daily reading, mark what you've read and catch up on missed days.",
-      "Fixed the position of windows and menus"
+      "Fixed the position of windows and menus",
+      "Fixed notifications: the chosen time is no longer forgotten"
     ]
   }
 }
