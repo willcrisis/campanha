@@ -10,8 +10,14 @@
   "3.3.0": {
     "title": "O que há de novo na versão 3.3.0",
     "items": [
-      "Novo: Ano Bíblico. Acompanhe a leitura diária, marque o que já leu e recupere os dias em atraso.",
       "Melhorias de estabilidade"
+    ]
+  },
+  "3.4.0": {
+    "title": "O que há de novo na versão 3.4.0",
+    "items": [
+      "Novo: Ano Bíblico. Acompanhe a leitura diária, marque o que já leu e recupere os dias em atraso.",
+      "Correção na posição das janelas e menus"
     ]
   }
 }

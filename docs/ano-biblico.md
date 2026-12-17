@@ -23,7 +23,7 @@ People at the church follow the "Ano Bíblico" on a printed sheet, and many fall
 - **More than one reading per year.** Some people finish around June and restart as if it were January. After the 365th day is checked, the app offers "Começar nova leitura", which opens a clean sheet and keeps the finished one.
 - **Pace:** the first reading of the year follows the calendar and counts unchecked days as "atraso". From the second on, people go at their own pace: "Hoje" shows the next unread reading and nothing counts as missed.
 - The misprint corrections listed below are confirmed (2026-12-17).
-- Version 3.3.0 is live in both stores (2026-12-17), so this ships as an over-the-air update.
+- Version 3.3.0 is live in both stores (2026-12-17).
 - The plan is stored as one file per language, so a new language means adding a file and registering it, without editing the existing files.
 
 ## Choices made while designing
@@ -96,9 +96,9 @@ It appears only on "Hoje", not on the day pages opened from search, because thos
 
 ## Release
 
-- Ship as an over-the-air update to the production channel, keeping version 3.3.0. Changing the version would stop the update from reaching current installs.
-- Add the news to the existing 3.3.0 "what's new" entry in both languages.
-- Add no packages with native code. react-native-paper was upgraded from 5.14.5 to 5.15.5, which has none.
+- Version 3.4.0, a store release together with Expo SDK 58 (owner's decision, 2026-12-17). It replaces the earlier plan of an over-the-air update to 3.3.0.
+- The `ano-biblico` branch still works as an over-the-air update to 3.3.0, if the store release cannot arrive by 1 January. `expo-58` builds on it.
+- The news is in the 3.4.0 "what's new" entry in both languages.
 
 ## Findings: the printed plan
 

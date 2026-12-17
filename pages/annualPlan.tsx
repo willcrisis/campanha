@@ -9,7 +9,7 @@ import { useAnnualPlan } from '@/contexts/AnnualPlanContext';
 import { useI18n } from '@/contexts/I18nContext';
 import { getHistory, getMissed, getNext, Reading, toDayKey } from '@/lib/annualPlan';
 import { useRef, useState } from 'react';
-import { Pressable, ScrollView, View } from 'react-native';
+import { Pressable, ScrollView, ScrollViewInstance, View } from 'react-native';
 import { Icon, IconButton } from 'react-native-paper';
 
 const MUTED = '#B5B0B8';
@@ -22,7 +22,7 @@ const Sheet = () => {
   const { fontSize } = useAccessibility();
   const { today, readings, toggle, startAgain } = useAnnualPlan();
   const { startPlan, changeStart, dialog } = useStartPlan();
-  const scroll = useRef<ScrollView>(null);
+  const scroll = useRef<ScrollViewInstance>(null);
   const scrolledJump = useRef(-1);
   const [listOpen, setListOpen] = useState(false);
   const [selected, setSelected] = useState<Pick<Reading, 'year' | 'round'>>();

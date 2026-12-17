@@ -2,7 +2,7 @@ import { useAccessibility } from '@/contexts/AccessibilityContext';
 import { Text } from 'react-native-paper';
 import { TextProps } from 'react-native-paper/lib/typescript';
 
-type InputLabelProps = Omit<TextProps<never>, 'variant'> & {
+type InputLabelProps = Omit<TextProps<never>, 'variant' | 'ref'> & {
   size?: 'sm' | 'md' | 'lg' | 'xl';
   bold?: boolean;
 };

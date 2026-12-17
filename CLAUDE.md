@@ -6,8 +6,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 **Campanha de Louvor** (Praise Campaign) is a spiritual mobile application for a 7-week cycling Bible study focused on God's attributes. Built with React Native/Expo, it provides daily devotional content that automatically cycles through 7 weekly themes, each exploring different aspects of God's character.
 
-- **Platform:** Cross-platform (iOS, Android, Web) via Expo SDK 57
-- **Tech Stack:** TypeScript, React 19.2.3, React Native 0.86.0, expo-router
+- **Platform:** Cross-platform (iOS, Android, Web) via Expo SDK 58
+- **Tech Stack:** TypeScript, React 19.3.0, React Native 0.88.2, expo-router
 - **Architecture:** Offline-first with no backend, static JSON data
 - **Languages:** Portuguese (pt-br) and English (en-us)
 
@@ -46,7 +46,7 @@ export const BASE_DATE = '2025-01-05';
 This is the **anchor date** for all campaign calculations. The app calculates days since this date to determine the current week (0-6) and day (0-6) in the 7-week cycle. Modifying this will shift the entire campaign schedule globally.
 
 ### Package Configuration Issue
-**IMPORTANT:** This project uses React 19.2.3 as a direct dependency. Do not add an `overrides` section to package.json that conflicts with the direct React version, as it will cause npm install failures with error code `EOVERRIDE`.
+**IMPORTANT:** This project uses React 19.3.0 as a direct dependency. Do not add an `overrides` section to package.json that conflicts with the direct React version, as it will cause npm install failures with error code `EOVERRIDE`.
 
 ### App Configuration
 - **Dark mode only:** `userInterfaceStyle: "dark"` in app.json
@@ -273,7 +273,7 @@ const [state, setState, clearState] = usePersistedState('key', defaultValue);
 
 5. **Date calculations:** The app calculates "today" when it comes to foreground. Be aware of this when debugging date-related issues.
 
-6. **Dialogs and menus:** react-native-paper's `Portal` (used by `Dialog` and `Menu`) does not pass on the app's contexts. Read `fontSize` and other values outside and pass them in, as `StartPlanDialog` does. Keep react-native-paper at 5.15.5 or later: older versions misplace dialogs and menus on phones with React Native 0.86, and the web version does not show it.
+6. **Dialogs and menus:** react-native-paper's `Portal` (used by `Dialog` and `Menu`) does not pass on the app's contexts. Read `fontSize` and other values outside and pass them in, as `StartPlanDialog` does. Keep react-native-paper at 5.15.5 or later: older versions misplace dialogs and menus on phones with React Native 0.86 or later, and the web version does not show it.
 
 7. **Saving state:** `usePersistedState` cannot be given an updater function, because it saves `JSON.stringify(fn)`.
 
