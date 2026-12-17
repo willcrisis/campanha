@@ -10,6 +10,29 @@
     "6": "Friday",
     "7": "Saturday"
   },
+  "weekDaysShort": {
+    "1": "Sun",
+    "2": "Mon",
+    "3": "Tue",
+    "4": "Wed",
+    "5": "Thu",
+    "6": "Fri",
+    "7": "Sat"
+  },
+  "months": {
+    "1": "January",
+    "2": "February",
+    "3": "March",
+    "4": "April",
+    "5": "May",
+    "6": "June",
+    "7": "July",
+    "8": "August",
+    "9": "September",
+    "10": "October",
+    "11": "November",
+    "12": "December"
+  },
   "notifications": {
     "title": "It's time for the Praise Campaign",
     "body": "Start your day in the presence of the Lord"
@@ -48,6 +71,44 @@
     },
     "share": {
       "download": "Download the app: {{url}}"
+    }
+  },
+  "annualPlan": {
+    "title": "Annual Bible Reading",
+    "readingFor": "Reading for {{month}} {{day}}",
+    "noReading": "No reading today. A good day to catch up.",
+    "startButton": "Start annual reading",
+    "startShort": "Start",
+    "markRead": "Mark as read",
+    "read": "Read",
+    "upToDate": "Up to date",
+    "missedOne": "1 day behind",
+    "missedMany": "{{count}} days behind",
+    "seeYear": "See the whole year",
+    "notStarted": "You haven't started yet",
+    "totalRead": "{{count}} of 365 days read",
+    "monthRead": "{{count}} of {{total}} read",
+    "goTo": "Go to {{month}} {{day}}",
+    "missedTag": "Behind",
+    "todayTag": "Today",
+    "nextTag": "Next",
+    "nextReading": "Next reading",
+    "undo": "Undo",
+    "finished": "You finished the annual reading!",
+    "startAgain": "Start a new reading",
+    "round": "{{year}} · {{round}} reading",
+    "changeStart": "Change start",
+    "previousMonth": "Previous month",
+    "nextMonth": "Next month",
+    "dialog": {
+      "title": "Where do you want to start?",
+      "today": "Start today",
+      "todayHint": "Earlier days won't count as behind",
+      "january": "Follow from January",
+      "januaryHint": "Mark what you've read and catch up on the rest",
+      "stop": "Stop the annual reading",
+      "stopHint": "Your marks are kept",
+      "cancel": "Not now"
     }
   }
 }

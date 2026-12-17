@@ -1,3 +1,4 @@
+import AnnualPlanCard from '@/components/AnnualPlanCard';
 import FullDay from '@/components/FullDay';
 import PageHeader from '@/components/PageHeader';
 import PageView from '@/components/PageView';
@@ -25,7 +26,9 @@ const HomePage = () => {
           </View>
         }
       />
-      <FullDay week={thisWeek} day={today} />
+      <FullDay week={thisWeek} day={today}>
+        <AnnualPlanCard />
+      </FullDay>
     </PageView>
   );
 };

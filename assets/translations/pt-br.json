@@ -10,6 +10,29 @@
     "6": "Sexta-feira",
     "7": "Sábado"
   },
+  "weekDaysShort": {
+    "1": "dom",
+    "2": "seg",
+    "3": "ter",
+    "4": "qua",
+    "5": "qui",
+    "6": "sex",
+    "7": "sáb"
+  },
+  "months": {
+    "1": "janeiro",
+    "2": "fevereiro",
+    "3": "março",
+    "4": "abril",
+    "5": "maio",
+    "6": "junho",
+    "7": "julho",
+    "8": "agosto",
+    "9": "setembro",
+    "10": "outubro",
+    "11": "novembro",
+    "12": "dezembro"
+  },
   "notifications": {
     "title": "É hora da Campanha de Louvor",
     "body": "Comece seu dia na presença do Senhor"
@@ -48,6 +71,44 @@
     },
     "share": {
       "download": "Baixe o app: {{url}}"
+    }
+  },
+  "annualPlan": {
+    "title": "Ano Bíblico",
+    "readingFor": "Leitura de {{day}} de {{month}}",
+    "noReading": "Hoje não há leitura. Aproveite para colocar a leitura em dia.",
+    "startButton": "Iniciar ano bíblico",
+    "startShort": "Iniciar",
+    "markRead": "Marcar como lido",
+    "read": "Lido",
+    "upToDate": "Leitura em dia",
+    "missedOne": "1 dia em atraso",
+    "missedMany": "{{count}} dias em atraso",
+    "seeYear": "Ver o ano todo",
+    "notStarted": "Você ainda não começou",
+    "totalRead": "{{count}} de 365 dias lidos",
+    "monthRead": "{{count}} de {{total}} lidos",
+    "goTo": "Ir para {{day}} de {{month}}",
+    "missedTag": "Atraso",
+    "todayTag": "Hoje",
+    "nextTag": "Próxima",
+    "nextReading": "Próxima leitura",
+    "undo": "Desfazer",
+    "finished": "Você concluiu o Ano Bíblico!",
+    "startAgain": "Começar nova leitura",
+    "round": "{{year}} · {{round}} leitura",
+    "changeStart": "Mudar início",
+    "previousMonth": "Mês anterior",
+    "nextMonth": "Próximo mês",
+    "dialog": {
+      "title": "De onde você quer começar?",
+      "today": "Começar hoje",
+      "todayHint": "Os dias anteriores não contam como atraso",
+      "january": "Acompanhar desde janeiro",
+      "januaryHint": "Você marca o que já leu e recupera o resto",
+      "stop": "Parar o ano bíblico",
+      "stopHint": "Suas marcações ficam guardadas",
+      "cancel": "Agora não"
     }
   }
 }

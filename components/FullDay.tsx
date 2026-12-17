@@ -1,4 +1,5 @@
 import { Dia, Semana } from '@/contexts/DataContext';
+import { ReactNode } from 'react';
 import { ScrollView, View } from 'react-native';
 import { Text } from 'react-native-paper';
 import { Book } from './Scriptures';
@@ -9,9 +10,11 @@ import { useI18n } from '@/contexts/I18nContext';
 type Props = {
   week: Semana;
   day: Dia;
+  /** Shown after the verses. */
+  children?: ReactNode;
 };
 
-const FullDay = ({ week, day }: Props) => {
+const FullDay = ({ week, day, children }: Props) => {
   const { fontSize } = useAccessibility();
   const { translate, ordinal } = useI18n();
 
@@ -43,6 +46,7 @@ const FullDay = ({ week, day }: Props) => {
         {day.livros.map((book) => (
           <Book key={book.nome} book={book} />
         ))}
+        {children}
         <Copyright />
       </ScrollView>
       <FontControls />
